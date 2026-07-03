@@ -2,7 +2,7 @@ package com.example.ffwork.domain.resource;
 
 import com.example.ffwork.money.Money;
 
-public class Desk extends Resource{
+public class Desk extends Resource {
 
     private final DeskType type;
 
@@ -26,5 +26,10 @@ public class Desk extends Resource{
     @Override
     public String describe() {
         return "Desk: " + getName() + " Type: " + getType();
+    }
+
+    @Override
+    public String toString() {
+        return describe();
     }
 }

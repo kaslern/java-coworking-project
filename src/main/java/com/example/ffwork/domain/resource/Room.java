@@ -38,4 +38,9 @@ public class Room extends Resource {
     public String describe() {
         return "Room: " + getName() + " seats=" + seats + " equipment=" + equipment;
     }
+
+    @Override
+    public String toString() {
+        return describe();
+    }
 }

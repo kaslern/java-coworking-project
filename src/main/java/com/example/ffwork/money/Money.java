@@ -26,8 +26,9 @@ public class Money {
         return new Money(this.amount.subtract(other.amount));
     }
 
-    public Money multiply(BigDecimal m) {
-        return new Money(this.amount.multiply(m));
+    public Money multiply(BigDecimal multiplier) {
+
+        return new Money(this.amount.multiply(multiplier));
     }
 
     @Override

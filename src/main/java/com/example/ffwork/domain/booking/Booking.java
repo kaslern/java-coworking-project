@@ -3,6 +3,7 @@ package com.example.ffwork.domain.booking;
 import com.example.ffwork.domain.resource.Resource;
 import com.example.ffwork.domain.user.User;
 import com.example.ffwork.money.Money;
+import com.example.ffwork.payment.Payment;
 
 import java.time.LocalDateTime;
 
@@ -15,11 +16,10 @@ public class Booking {
     private final LocalDateTime end;
     private BookingStatus status;
     private Money calculatedPrice;
-    //private Payment payment;
-
+    private Payment payment;
 
     public Booking(User user, Resource resource, LocalDateTime start,
-                   LocalDateTime end, Money calculatedPrice) {
+                   LocalDateTime end) {
         if (user == null) {
             throw new IllegalArgumentException("User cannot be null");
         }
@@ -35,15 +35,12 @@ public class Booking {
         if (!end.isAfter(start)) {
             throw new IllegalArgumentException("End must be after start");
         }
-        if (calculatedPrice == null) {
-            throw new IllegalArgumentException("Price cannot be null");
-        }
         this.user = user;
         this.resource = resource;
         this.start = start;
         this.end = end;
         this.status = BookingStatus.PENDING;
-        this.calculatedPrice = calculatedPrice;
+        this.calculatedPrice = null;
     }
 
     public String getId() {
@@ -59,6 +56,10 @@ public class Booking {
 
     public User getUser() {
         return user;
+    }
+
+    public Payment getPayment() {
+        return payment;
     }
 
     public Resource getResource() {
@@ -83,6 +84,10 @@ public class Booking {
 
     public void setCalculatedPrice(Money calculatedPrice) {
         this.calculatedPrice = calculatedPrice;
+    }
+
+    public void setPayment(Payment payment) {
+        this.payment = payment;
     }
 
     public void confirm() {
