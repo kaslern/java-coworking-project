@@ -47,13 +47,6 @@ public class Booking {
         return id;
     }
 
-    public void setId(String id) {
-        if (id == null || id.isBlank()) {
-            throw new IllegalArgumentException("ID cannot be null or empty");
-        }
-        this.id = id;
-    }
-
     public User getUser() {
         return user;
     }
@@ -88,6 +81,13 @@ public class Booking {
 
     public void setPayment(Payment payment) {
         this.payment = payment;
+    }
+
+    public void setId(String id) {
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException("ID cannot be null or empty");
+        }
+        this.id = id;
     }
 
     public void confirm() {

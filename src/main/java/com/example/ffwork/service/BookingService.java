@@ -20,13 +20,17 @@ public class BookingService {
     private final UserRepository userRepository;
     private final ResourceRepository resourceRepository;
     private final BookingRepository bookingRepository;
-    private final PricingPolicy pricingPolicy;
+    private PricingPolicy pricingPolicy;
 
     public BookingService(UserRepository ur, ResourceRepository rr, BookingRepository br, PricingPolicy pp) {
         this.userRepository = ur;
         this.resourceRepository = rr;
         this.bookingRepository = br;
         this.pricingPolicy = pp;
+    }
+
+    public void setPricingPolicy(PricingPolicy pricingPolicy) {
+        this.pricingPolicy = pricingPolicy;
     }
 
     public Booking book(User user, Resource resource, LocalDateTime start, LocalDateTime end) {

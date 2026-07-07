@@ -9,7 +9,7 @@ public class Device extends Resource{
     public Device(String name, Money customHourRate, int quantity) {
         super(name, customHourRate);
         if (quantity <= 0) {
-            throw new IllegalArgumentException("Device quantity is at least 1");
+            throw new IllegalArgumentException("Device quantity must be at least 1");
         }
         this.quantity = quantity;
     }

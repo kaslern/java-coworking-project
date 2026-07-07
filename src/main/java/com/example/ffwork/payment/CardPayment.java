@@ -8,8 +8,15 @@ public class CardPayment extends Payment{
 
     public CardPayment(Money amount, String paymentId, String last4Digit) {
         super(amount, paymentId);
+
+        if (last4Digit == null || !last4Digit.matches("\\d{4}")) {
+            throw new IllegalArgumentException("Invalid card format. Must be exactly 4 digits.");
+        }
+
         this.last4Digit = last4Digit;
     }
+
+
 
     @Override
     public void capture() {

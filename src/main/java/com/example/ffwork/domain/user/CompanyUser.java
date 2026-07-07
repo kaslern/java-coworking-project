@@ -10,6 +10,11 @@ public class CompanyUser extends User {
         this.taxId = taxId;
     }
 
+    public CompanyUser(String email, String companyName, String taxId) {
+        this(email, companyName, companyName, taxId);
+    }
+
+
     public String getCompanyName() {
         return companyName;
     }
@@ -22,7 +27,6 @@ public class CompanyUser extends User {
     public String toString() {
         return "CompanyUser{" +
                 "email='" + getEmail() + '\'' +
-                ", displayName='" + getDisplayName() + '\'' +
                 ", companyName='" + companyName + '\'' +
                 ", taxId='" + taxId + '\'' +
                 '}';
