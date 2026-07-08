@@ -1,5 +1,6 @@
 package com.example.ffwork.cli;
 
+import com.example.ffwork.billing.Invoice;
 import com.example.ffwork.domain.booking.Booking;
 import com.example.ffwork.domain.resource.*;
 import com.example.ffwork.domain.user.CompanyUser;
@@ -94,6 +95,8 @@ public class CommandProcessor {
                 }
 
                 case "PAY" -> handlePayCommand(commandArgs);
+
+                case "INVOICE" -> handleInvoiceCommand(commandArgs);
 
                 case "CONFIRM" -> handleConfirmCommand(commandArgs);
 
@@ -400,12 +403,38 @@ public class CommandProcessor {
 
             }
         } catch (IllegalArgumentException e) {
-            System.out.println("Error: " + e.getMessage());
+            System.out.println("ERROR: " + e.getMessage());
         } catch (IllegalStateException e) {
-            System.out.println("Error: " + e.getMessage());
+            System.out.println("ERROR: " + e.getMessage());
         }
 
 
+    }
+
+    private void handleInvoiceCommand(String[] commandArgs) {
+        if (commandArgs.length < 2) {
+            System.out.println("ERROR: Missing command arguments");
+            return;
+        }
+
+        String bookingId = commandArgs[1].toUpperCase();
+
+        Optional<Booking> bookingOpt = bookingRepository.findById(bookingId);
+
+        if (bookingOpt.isEmpty()) { // lub !bookingOpt.isPresent()
+            System.out.println("ERROR: Booking not found"); //
+            return;
+        }
+
+        Booking booking = bookingOpt.get();
+
+        try {
+            Invoice invoice = billingService.toInvoice(booking);
+            System.out.println("OK: Invoice generated. Number: " + invoice.getInvoiceNumber() + ", " +
+                    "Total: " + invoice.getTotal());
+        } catch (IllegalArgumentException e) {
+            System.out.println("ERROR: " + e.getMessage());
+        }
     }
 
     private void handleHelpCommand(String[] commandArgs) {
