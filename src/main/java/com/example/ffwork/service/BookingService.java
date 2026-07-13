@@ -34,31 +34,21 @@ public class BookingService {
     }
 
     public Booking book(User user, Resource resource, LocalDateTime start, LocalDateTime end) {
-
         if (!start.isBefore(end)) {
             throw new IllegalArgumentException("End cannot be before start");
         }
-
         int deviceCounter = 0;
-
         for (Booking existingBooking : bookingRepository.findAll()) {
-
-            if (existingBooking.getResource().equals(resource)) {
-
-                if (existingBooking.getStatus() == BookingStatus.PENDING
-                        || existingBooking.getStatus() == BookingStatus.CONFIRMED) {
-
-                    if (start.isBefore(existingBooking.getEnd()) && end.isAfter(existingBooking.getStart())) {
-                        if (resource instanceof Device) {
-                            deviceCounter++;
-                        } else {
-                            throw new IllegalArgumentException("Resource already taken");
-                        }
-                    }
+            if (hasCollision(existingBooking, resource, start, end)) {
+                if (resource instanceof Device) {
+                    deviceCounter++;
+                } else {
+                    throw new IllegalArgumentException("Resource already taken");
                 }
             }
         }
-        if (resource instanceof Device && deviceCounter >= ((Device) resource).getQuantity()) {
+
+        if (resource instanceof Device && !hasFreeDevice(deviceCounter, (Device) resource)) {
             throw new IllegalArgumentException("All devices are already taken");
         }
 
@@ -72,7 +62,6 @@ public class BookingService {
         }
 
         Booking newBooking = new Booking(user, resource, start, end);
-
         String bookingId = "BK-" + targetDate + "-" + (idCounter + 1);
         newBooking.setId(bookingId);
 
@@ -83,10 +72,28 @@ public class BookingService {
         return newBooking;
     }
 
+    private boolean hasFreeDevice(int deviceCounter, Device device) {
+        return deviceCounter < device.getQuantity();
+    }
+
+    private boolean hasCollision(Booking existingBooking, Resource resource, LocalDateTime start, LocalDateTime end) {
+        if (!existingBooking.getResource().equals(resource)) {
+            return false;
+        }
+
+        if (existingBooking.getStatus() != BookingStatus.PENDING && existingBooking.getStatus() != BookingStatus.CONFIRMED) {
+            return false;
+        }
+
+        if (start.isBefore(existingBooking.getEnd()) && end.isAfter(existingBooking.getStart())) {
+            return true;
+        }
+
+        return false;
+    }
+
     public Booking book(User user, Resource resource, LocalDateTime start, int durationMinutes) {
-
         LocalDateTime end = start.plusMinutes(durationMinutes);
-
         return book(user, resource, start, end);
     }
 
@@ -96,9 +103,7 @@ public class BookingService {
         if (!bookingOptional.isPresent()) {
             throw new IllegalArgumentException("Booking not found with ID: " + bookingId);
         }
-
         Booking booking = bookingOptional.get();
-
         booking.confirm();
     }
 
@@ -108,9 +113,7 @@ public class BookingService {
         if (!bookingOptional.isPresent()) {
             throw new IllegalArgumentException("Booking not found with ID: " + bookingId);
         }
-
         Booking booking = bookingOptional.get();
-
         booking.cancel();
     }
 
@@ -120,49 +123,7 @@ public class BookingService {
         if (!bookingOptional.isPresent()) {
             throw new IllegalArgumentException("Booking not found with ID: " + bookingId);
         }
-
         Booking booking = bookingOptional.get();
-
         booking.complete();
     }
-
-    public List<Booking> listAll() {
-        return bookingRepository.findAll();
-    }
-
-    public List<Booking> listByStatus(BookingStatus status) {
-        List<Booking> result = new ArrayList<>();
-
-        for (Booking b : bookingRepository.findAll()) {
-            if (b.getStatus() == status) {
-                result.add(b);
-            }
-        }
-        return result;
-    }
-
-    public List<Booking> listByUserEmail(String email) {
-        List<Booking> result = new ArrayList<>();
-
-        for (Booking b : bookingRepository.findAll()) {
-            if (b.getUser().getEmail().equalsIgnoreCase(email)) {
-                result.add(b);
-            }
-        }
-        return result;
-    }
-
-    public List<Booking> listByResource(Resource resource) {
-        List<Booking> result = new ArrayList<>();
-
-        for (Booking b : bookingRepository.findAll()) {
-            if (b.getResource().equals(resource)) {
-                result.add(b);
-            }
-        }
-
-        return result;
-    }
-
-
 }

@@ -2,7 +2,7 @@ package com.example.ffwork.domain.resource;
 
 import com.example.ffwork.money.Money;
 
-public class Device extends Resource{
+public class Device extends Resource {
 
     private final int quantity;
 
@@ -17,17 +17,14 @@ public class Device extends Resource{
     public int getQuantity() {
         return quantity;
     }
-
     @Override
     protected Money baseRatePerHour() {
         return Money.of("20");
     }
-
     @Override
     public String describe() {
         return "Device: " + getName() + " Quantity: " + getQuantity();
     }
-
     @Override
     public String toString() {
         return describe();

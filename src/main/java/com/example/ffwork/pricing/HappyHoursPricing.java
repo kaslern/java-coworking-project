@@ -10,6 +10,8 @@ public class HappyHoursPricing implements PricingPolicy {
 
     private static final BigDecimal DISCOUNT_RATE = new BigDecimal("0.30");
     private static final BigDecimal MINUTES_PER_HOUR = BigDecimal.valueOf(60);
+    private static final int HAPPY_HOUR_START = 14;
+    private static final int HAPPY_HOUR_END = 16;
 
     @Override
     public Money price(Booking booking) {
@@ -20,7 +22,7 @@ public class HappyHoursPricing implements PricingPolicy {
         Money standardPrice = hourlyRate.multiply(hoursMultiplier);
         int startHour = booking.getStart().getHour();
 
-        if (startHour >= 14 && startHour < 16) {
+        if (startHour >= HAPPY_HOUR_START && startHour < HAPPY_HOUR_END) {
             Money discount = standardPrice.multiply(DISCOUNT_RATE);
             return standardPrice.subtract(discount);
         } else

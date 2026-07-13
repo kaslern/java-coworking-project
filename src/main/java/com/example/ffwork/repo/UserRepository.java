@@ -7,8 +7,6 @@ import java.util.Optional;
 
 public interface UserRepository {
     void add(User user);
-
     Optional<User> findByEmail(String email);
-
     List<User> findAll();
 }

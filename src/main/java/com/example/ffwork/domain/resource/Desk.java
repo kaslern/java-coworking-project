@@ -17,17 +17,14 @@ public class Desk extends Resource {
     public DeskType getType() {
         return type;
     }
-
     @Override
     protected Money baseRatePerHour() {
         return Money.of("50");
     }
-
     @Override
     public String describe() {
         return "Desk: " + getName() + " Type: " + getType();
     }
-
     @Override
     public String toString() {
         return describe();

@@ -14,6 +14,10 @@ public abstract class Resource {
         this.customHourlyRate = customHourRate;
     }
 
+    protected abstract Money baseRatePerHour();
+
+    public abstract String describe();
+
     public String getName() {
         return name;
     }
@@ -22,10 +26,6 @@ public abstract class Resource {
         return customHourlyRate;
     }
 
-    protected abstract Money baseRatePerHour();
-
-    public abstract String describe();
-
     public Money hourlyRate() {
         if (customHourlyRate != null) {
             return customHourlyRate;
@@ -33,6 +33,4 @@ public abstract class Resource {
         return baseRatePerHour();
 
     }
-
-
 }

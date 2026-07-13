@@ -129,7 +129,7 @@ public class CommandProcessor {
                     return;
                 }
 
-                String email = commandArgs[2].toUpperCase();
+                String email = commandArgs[2].toLowerCase();
                 StringBuilder fullNameBuilder = new StringBuilder();
 
                 for (int i = 3; i < commandArgs.length; i++) {
